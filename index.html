@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8edf0">
+  <title>ZARIA · Recuerdos que permanecen</title>
+  <meta name="description" content="Crea un recuerdo digital único con música, fotos, videos y una dedicatoria especial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--rose:#b9798d;--rose2:#92596d;--ink:#493b40;--muted:#88777e;--paper:#fffdfc;--pink:#f8edf0;--line:#eedde2;--gold:#b89a69}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fffaf9,#f8edf0 60%,#f5e9e9);color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{max-width:980px;margin:auto;padding:24px 18px 64px}.brand{text-align:center;margin:14px 0 28px}.brand-mark{font:600 38px "Playfair Display",serif;letter-spacing:5px;color:var(--rose2)}.brand-sub{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+    .hero{text-align:center;padding:34px 18px 30px}.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--rose2);font-weight:700}.hero h1{font:500 clamp(32px,6vw,48px) "Playfair Display",serif;margin:12px 0 10px}.hero p{max-width:570px;margin:auto;color:var(--muted);line-height:1.7;font-size:14px}
+    .panel{background:rgba(255,255,255,.88);border:1px solid rgba(238,221,226,.9);border-radius:24px;box-shadow:0 16px 45px rgba(116,73,88,.08);padding:clamp(18px,4vw,32px);margin:18px auto;max-width:780px}
+    .section-title{font:500 23px "Playfair Display",serif;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+    .field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#69565e}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffdfd;border-radius:12px;padding:12px 13px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b9798d1a}.field textarea{min-height:105px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.upload{border:1.5px dashed #d9b9c3;background:#fff9fa;border-radius:15px;padding:16px;text-align:center}.upload input{max-width:100%;font-size:12px}.upload strong{display:block;font:500 18px "Playfair Display",serif;margin:5px}.upload small{color:var(--muted);font-size:11px;display:block;margin:5px 0 10px}.preview-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumb{width:65px;height:65px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}.file-pill{font-size:11px;background:#f7edf0;padding:7px 9px;border-radius:9px}
+    .btn{border:0;border-radius:999px;padding:13px 20px;background:var(--rose2);color:white;font-weight:700;box-shadow:0 7px 18px #92596d2b}.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#f5e8ec;color:var(--rose2);box-shadow:none;border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.status{font-size:12px;color:var(--rose2);margin-top:12px;min-height:18px;line-height:1.5}.hidden{display:none!important}.note{background:#fff7f2;border:1px solid #f0dfd4;padding:12px 14px;border-radius:12px;font-size:12px;color:#806b5e;line-height:1.6}.result{text-align:center}.qr{width:220px;height:220px;object-fit:contain;background:white;padding:10px;border-radius:15px;border:1px solid var(--line);margin:12px auto}.urlbox{overflow-wrap:anywhere;font-size:12px;background:#faf3f5;border-radius:10px;padding:10px;color:var(--rose2)}
+    .memory{max-width:720px;margin:24px auto;background:#fffdfc;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px #71495a18}.memory-cover{padding:42px 24px;text-align:center;background:radial-gradient(circle at top,#fff,#f7e7ec 75%)}.memory-cover h1{font:italic 500 clamp(30px,6vw,44px) "Playfair Display",serif;margin:14px 0}.memory-cover p{color:var(--muted);line-height:1.6}.memory-body{padding:24px}.memory-section{margin:22px 0}.memory-section h2{font:500 23px "Playfair Display",serif;text-align:center;color:var(--rose2)}.songbox{background:#f9eff2;border-radius:16px;padding:15px;text-align:center}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:13px}.video{width:100%;border-radius:14px;background:#211b1e}.dedication{font:italic 19px/1.7 "Playfair Display",serif;text-align:center;background:#fbf3f5;border-radius:17px;padding:22px;white-space:pre-wrap}.signature{text-align:center;color:var(--rose2);margin-top:10px}.footer{text-align:center;color:#a28e95;font-size:11px;letter-spacing:1.5px;padding:18px}
+    .loading{display:inline-block;width:15px;height:15px;border:2px solid #ffffff77;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}.gallery img{height:165px}.panel{border-radius:19px}.hero{padding-top:20px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="brand"><div class="brand-mark">ZARIA</div><div class="brand-sub">DETALLES QUE SE CONVIERTEN EN RECUERDOS</div></header>
+  <main id="app">
+    <section id="builder">
+      <div class="hero"><div class="eyebrow">Un detalle que se queda contigo</div><h1>Crea un recuerdo especial</h1><p>Reúne una canción, fotografías, un video y esas palabras que a veces cuesta decir. ZARIA lo convierte en una página única para compartir con un QR.</p></div>
+      <form id="memoryForm" class="panel">
+        <h2 class="section-title">La persona especial</h2><p class="hint">Comencemos con los detalles de este recuerdo.</p>
+        <div class="grid">
+          <div class="field"><label for="recipient">Nombre de quien recibe *</label><input id="recipient" maxlength="70" required placeholder="Ej. Valentina"></div>
+          <div class="field"><label for="sender">De parte de</label><input id="sender" maxlength="70" placeholder="Tu nombre (opcional)"></div>
+        </div>
+        <div class="field"><label for="title">Título del recuerdo</label><input id="title" maxlength="100" placeholder="Un pedacito de nuestra historia"></div>
+        <div class="field"><label for="welcome">Frase de bienvenida</label><input id="welcome" maxlength="180" placeholder="Hay momentos que merecen quedarse para siempre..."></div>
+        <div class="field"><label for="theme">Estilo visual</label><select id="theme"><option value="romantico">Romántico · rosa y flores</option><option value="elegante">Elegante · crema y dorado</option><option value="nostalgico">Nostálgico · álbum de recuerdos</option><option value="minimalista">Minimalista · delicado</option></select></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+        <h2 class="section-title">Nuestra canción ♫</h2><p class="hint">Pega un enlace de YouTube o Spotify. También puedes dejarlo vacío.</p>
+        <div class="field"><label for="song">Enlace de la canción o playlist</label><input id="song" type="url" placeholder="https://youtu.be/... o https://open.spotify.com/..."></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+        <h2 class="section-title">Fotografías y videos</h2><p class="hint">Puedes seleccionar varios archivos desde tu celular. Formatos recomendados: JPG, PNG, WEBP, MP4 y WEBM.</p>
+        <div class="grid">
+          <div class="upload"><strong>♡ Fotografías</strong><small>Hasta 12 imágenes · 8 MB cada una</small><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="photoPreview" class="preview-list"></div></div>
+          <div class="upload"><strong>✧ Videos</strong><small>Hasta 2 videos · 40 MB cada uno</small><input id="videos" type="file" accept="video/mp4,video/webm" multiple><div id="videoPreview" class="preview-list"></div></div>
+        </div>
+        <div class="field"><label for="message">Tu dedicatoria especial *</label><textarea id="message" maxlength="1500" required placeholder="Escribe aquí ese mensaje que quieres que esa persona conserve..."></textarea></div>
+        <div class="field"><label for="signature">Firma</label><input id="signature" maxlength="70" placeholder="Con cariño, ..."></div>
+        <div class="note">Al crear el recuerdo, tus archivos se guardarán en el almacenamiento configurado por ZARIA. El enlace del QR será de visualización. Conserva el enlace privado de edición para poder modificarlo después.</div>
+        <div class="actions"><button id="createBtn" class="btn" type="submit">Crear mi recuerdo ♡</button><button class="btn secondary" type="reset">Limpiar formulario</button></div>
+        <div id="formStatus" class="status" role="status"></div>
+      </form>
+      <section id="resultPanel" class="panel result hidden">
+        <div class="eyebrow">Tu recuerdo está listo</div><h2 class="section-title">¡Qué bonito detalle!</h2><p class="hint">Escanea el QR para comprobar cómo se verá. Guarda también tu enlace privado de edición.</p>
+        <img id="qrImage" class="qr" alt="Código QR de tu recuerdo">
+        <div class="actions" style="justify-content:center"><a id="downloadQr" class="btn" download="zaria-qr.png">Descargar QR</a><button id="copyPublic" class="btn secondary" type="button">Copiar enlace público</button></div>
+        <p class="hint" style="margin-top:15px">Enlace para ver el recuerdo</p><div id="publicUrl" class="urlbox"></div>
+        <p class="hint" style="margin-top:15px">Enlace privado para editar. No lo compartas con quien solo debe ver el regalo.</p><div id="editUrl" class="urlbox"></div>
+        <div class="actions" style="justify-content:center"><button id="copyEdit" class="btn secondary" type="button">Copiar enlace de edición</button><a id="openMemory" class="btn" target="_blank" rel="noopener">Ver recuerdo</a></div>
+      </section>
+    </section>
+    <section id="viewer" class="hidden"></section>
+    <section id="editor" class="hidden"></section>
+  </main>
+  <footer class="footer">HECHO CON CARIÑO · ZARIA</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+<script>
+/* CONFIGURACIÓN: completa estos dos valores después de crear tu proyecto Supabase. */
+const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_ANON_PUBLIC_KEY";
+const FUNCTION_URL = SUPABASE_URL.replace(/\/$/,"") + "/functions/v1/recuerdos";
+const BUCKET = "zaria-media";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PEGA_AQUI") && !SUPABASE_ANON_KEY.includes("PEGA_AQUI");
+const sb = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let editing = null;
+let existingMedia = [];
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const bytes = n => (n/1024/1024).toFixed(1)+" MB";
+function status(msg){$("formStatus").textContent=msg}
+function setBusy(on){$("createBtn").disabled=on;$("createBtn").innerHTML=on?'<span class="loading"></span>Preparando tu recuerdo…':'Crear mi recuerdo ♡'}
+function validSong(url){if(!url)return true;try{const u=new URL(url);return (u.hostname==="youtu.be"||u.hostname.endsWith("youtube.com")||u.hostname==="open.spotify.com")}catch{return false}}
+function previewFiles(inputId,boxId){$(inputId).addEventListener("change",e=>{const box=$(boxId);box.innerHTML="";[...e.target.files].forEach(f=>{const p=document.createElement("span");p.className="file-pill";p.textContent=f.name;box.appendChild(p)})})}
+previewFiles("photos","photoPreview");previewFiles("videos","videoPreview");
+async function callApi(action,data={}){if(!configured)throw Error("Falta conectar Supabase. Sigue la guía INICIO.md incluida en el proyecto.");const r=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify({action,...data})});const j=await r.json().catch(()=>({error:"Respuesta no válida del servidor"}));if(!r.ok)throw Error(j.error||"No se pudo completar la operación.");return j}
+function publicLink(slug){return location.origin+location.pathname+"?recuerdo="+encodeURIComponent(slug)}
+function editLink(slug,token){return location.origin+location.pathname+"?editar="+encodeURIComponent(slug)+"&token="+encodeURIComponent(token)}
+$("memoryForm").addEventListener("submit",async e=>{
+ e.preventDefault();status("");const photos=[...$("photos").files],videos=[...$("videos").files],song=$("song").value.trim();
+ if(!validSong(song)){status("Usa un enlace válido de YouTube o Spotify.");return}
+ if(photos.length>12||videos.length>2){status("Puedes agregar hasta 12 fotografías y 2 videos.");return}
+ if(photos.some(f=>f.size>8*1024*1024)){status("Cada fotografía debe pesar máximo 8 MB.");return}
+ if(videos.some(f=>f.size>40*1024*1024)){status("Cada video debe pesar máximo 40 MB.");return}
+ if(videos.some(f=>!["video/mp4","video/webm"].includes(f.type))){status("Los videos deben estar en formato MP4 o WEBM.");return}
+ if(photos.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type))){status("Las fotografías deben estar en JPG, PNG o WEBP.");return}
+ setBusy(true);
+ try{
+  const payload={recipient:$("recipient").value.trim(),sender:$("sender").value.trim(),title:$("title").value.trim(),welcome:$("welcome").value.trim(),theme:$("theme").value,song_url:song,message:$("message").value.trim(),signature:$("signature").value.trim()};
+  let slug, token, uploadTickets=[];
+  if(editing){
+    slug=editing.slug; token=editing.token;
+    if([...photos,...videos].length){
+      const signed=await callApi("sign_uploads",{slug,edit_token:token,files:[...photos,...videos].map(f=>({name:f.name,type:f.type,size:f.size}))});
+      uploadTickets=signed.uploads;
+    }
+  } else {
+    const created=await callApi("create",{memory:payload,files:[...photos,...videos].map(f=>({name:f.name,type:f.type,size:f.size}))});
+    slug=created.slug; token=created.edit_token; uploadTickets=created.uploads;
+  }
+  const uploaded=[];
+  for(let i=0;i<uploadTickets.length;i++){
+    const up=uploadTickets[i],file=[...photos,...videos][i];
+    const {error}=await sb.storage.from(BUCKET).uploadToSignedUrl(up.path,up.token,file,{contentType:file.type,upsert:false});
+    if(error)throw error;
+    uploaded.push({path:up.path,type:file.type,name:file.name});
+    status("Subiendo archivos "+(i+1)+" de "+uploadTickets.length+"…");
+  }
+  const allMedia=editing?[...existingMedia.map(({path,type,name})=>({path,type,name})),...uploaded]:uploaded;
+  await callApi("update",{slug,edit_token:token,memory:payload,media:allMedia});
+  await callApi("publish",{slug,edit_token:token});
+  showCreated(slug,token);
+ }catch(err){status("No se pudo crear el recuerdo: "+(err.message||"Error inesperado"));}finally{setBusy(false)}
+});
+function showCreated(slug,token){const pub=publicLink(slug),edit=editLink(slug,token);$("resultPanel").classList.remove("hidden");$("publicUrl").textContent=pub;$("editUrl").textContent=edit;$("openMemory").href=pub;QRCode.toDataURL(pub,{width:700,margin:2,color:{dark:"#493b40",light:"#ffffff"}}).then(url=>{$("qrImage").src=url;$("downloadQr").href=url});$("copyPublic").onclick=()=>navigator.clipboard.writeText(pub).then(()=>$("copyPublic").textContent="¡Copiado!");$("copyEdit").onclick=()=>navigator.clipboard.writeText(edit).then(()=>$("copyEdit").textContent="¡Copiado!");$("resultPanel").scrollIntoView({behavior:"smooth"})}
+function themeStyle(theme){return theme==="elegante"?"#f4eee5":theme==="nostalgico"?"#f4e9e2":theme==="minimalista"?"#f8f7f5":"#f8edf0"}
+function renderMemory(m,media){
+ $("builder").classList.add("hidden");const v=$("viewer");v.classList.remove("hidden");document.body.style.background=themeStyle(m.theme);
+ const song=m.song_url||"",yt= song.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([^&?/]+)/),sp=song.includes("spotify.com");
+ let songHtml=song?(yt?`<iframe width="100%" height="166" style="border:0;border-radius:12px" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt[1])}" title="Canción especial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:sp?`<iframe style="border-radius:12px" src="${song.replace("open.spotify.com/","open.spotify.com/embed/")}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:`<a href="${song}" target="_blank" rel="noopener">Escuchar canción</a>`):"";
+ const pics=media.filter(x=>x.type.startsWith("image/")),vids=media.filter(x=>x.type.startsWith("video/"));
+ v.innerHTML=`<article class="memory"><header class="memory-cover"><div class="eyebrow">Un recuerdo hecho especialmente para ti</div><h1>${escapeHtml(m.title||"Un pedacito de nuestra historia")}</h1><p>${escapeHtml(m.welcome||"Hay momentos que merecen quedarse para siempre.")}</p><div style="font:24px 'Playfair Display';color:var(--rose)">♡</div></header><div class="memory-body">${songHtml?`<section class="memory-section"><h2>Nuestra canción ♫</h2><div class="songbox">${songHtml}</div></section>`:""}${pics.length?`<section class="memory-section"><h2>Momentos para recordar</h2><div class="gallery">${pics.map(x=>`<img src="${x.url}" alt="Fotografía de recuerdo" loading="lazy">`).join("")}</div></section>`:""}${vids.length?`<section class="memory-section"><h2>Un momento especial</h2>${vids.map(x=>`<video class="video" controls playsinline preload="metadata" src="${x.url}"></video>`).join("<br><br>")}</section>`:""}<section class="memory-section"><h2>Un mensaje para ti</h2><div class="dedication">${escapeHtml(m.message||"")}</div>${m.signature?`<div class="signature">${escapeHtml(m.signature)} ♡</div>`:""}</section><div class="footer">CON CARIÑO · ZARIA</div></div></article>`;
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadPublic(){try{const d=await callApi("get",{slug:params.get("recuerdo")});renderMemory(d.memory,d.media||[])}catch(e){$("builder").classList.add("hidden");$("viewer").classList.remove("hidden");$("viewer").innerHTML=`<div class="panel result"><h2 class="section-title">Este recuerdo no está disponible</h2><p class="hint">${escapeHtml(e.message)}</p></div>`}}
+async function loadEditor(){try{
+ const slug=params.get("editar"),token=params.get("token");
+ const d=await callApi("edit_get",{slug,edit_token:token});
+ editing={slug,token}; existingMedia=d.media||[];
+ $("recipient").value=d.memory.recipient||""; $("sender").value=d.memory.sender||"";
+ $("title").value=d.memory.title||""; $("welcome").value=d.memory.welcome||"";
+ $("theme").value=d.memory.theme||"romantico"; $("song").value=d.memory.song_url||"";
+ $("message").value=d.memory.message||""; $("signature").value=d.memory.signature||"";
+ $("memoryForm").classList.remove("hidden"); $("editor").classList.add("hidden");
+ $("createBtn").textContent="Guardar cambios ♡";
+ $("builder").querySelector(".hero h1").textContent="Edita este recuerdo";
+ $("builder").querySelector(".hero p").textContent="Actualiza la canción, las fotografías, los videos o la dedicatoria. El QR original seguirá funcionando.";
+ const existing=document.createElement("div"); existing.className="note";
+ existing.textContent="Archivos que ya están guardados: "+existingMedia.length+". Los nuevos archivos se añadirán a los existentes. Para retirar archivos, solicita ayuda a ZARIA.";
+ $("memoryForm").insertBefore(existing,$("memoryForm").querySelector(".actions"));
+ }catch(e){$("builder").classList.add("hidden");$("editor").classList.remove("hidden");$("editor").innerHTML=`<div class="panel">No se pudo validar el enlace de edición: ${escapeHtml(e.message)}</div>`}}
+if(params.has("recuerdo"))loadPublic();else if(params.has("editar"))loadEditor();
+if(!configured){status("Modo de preparación: conecta Supabase siguiendo INICIO.md para habilitar la creación y publicación de recuerdos.");}
+</script>
+</body></html>
