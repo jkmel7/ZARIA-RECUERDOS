@@ -127,7 +127,7 @@ $("memoryForm").addEventListener("submit",async e=>{
   showCreated(slug,token);
  }catch(err){status("No se pudo crear el recuerdo: "+(err.message||"Error inesperado"));}finally{setBusy(false)}
 });
-function showCreated(slug,token){async function showCreated(slug,token){
+async function showCreated(slug,token){
   const pub=publicLink(slug);
   const edit=editLink(slug,token);
 
