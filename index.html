@@ -127,7 +127,41 @@ $("memoryForm").addEventListener("submit",async e=>{
   showCreated(slug,token);
  }catch(err){status("No se pudo crear el recuerdo: "+(err.message||"Error inesperado"));}finally{setBusy(false)}
 });
-function showCreated(slug,token){const pub=publicLink(slug),edit=editLink(slug,token);$("resultPanel").classList.remove("hidden");$("publicUrl").textContent=pub;$("editUrl").textContent=edit;$("openMemory").href=pub;QRCode.toDataURL(pub,{width:700,margin:2,color:{dark:"#493b40",light:"#ffffff"}}).then(url=>{$("qrImage").src=url;$("downloadQr").href=url});$("copyPublic").onclick=()=>navigator.clipboard.writeText(pub).then(()=>$("copyPublic").textContent="¡Copiado!");$("copyEdit").onclick=()=>navigator.clipboard.writeText(edit).then(()=>$("copyEdit").textContent="¡Copiado!");$("resultPanel").scrollIntoView({behavior:"smooth"})}
+function showCreated(slug,token){
+async function showCreated(slug,token){
+  const pub=publicLink(slug);
+  const edit=editLink(slug,token);
+
+  $("resultPanel").classList.remove("hidden");
+  $("publicUrl").textContent=pub;
+  $("editUrl").textContent=edit;
+  $("openMemory").href=pub;
+
+  try {
+    const url = await QRCode.toDataURL(pub,{
+      width:700,
+      margin:2,
+      color:{
+        dark:"#493b40",
+        light:"#ffffff"
+      }
+    });
+
+    $("qrImage").src=url;
+    $("downloadQr").href=url;
+    $("downloadQr").download="zaria-recuerdo-"+slug+".png";
+    $("downloadQr").style.display="inline-flex";
+  } catch(error) {
+    console.error("Error al generar QR:",error);
+    status("No se pudo generar el QR. Intenta actualizar la página.");
+  }
+
+  $("copyPublic").onclick=()=>navigator.clipboard.writeText(pub).then(()=>$("copyPublic").textContent="¡Copiado!");
+  $("copyEdit").onclick=()=>navigator.clipboard.writeText(edit).then(()=>$("copyEdit").textContent="¡Copiado!");
+
+  $("resultPanel").scrollIntoView({behavior:"smooth"});
+}
+}
 function themeStyle(theme){return theme==="elegante"?"#f4eee5":theme==="nostalgico"?"#f4e9e2":theme==="minimalista"?"#f8f7f5":"#f8edf0"}
 function renderMemory(m,media){
  $("builder").classList.add("hidden");const v=$("viewer");v.classList.remove("hidden");document.body.style.background=themeStyle(m.theme);
